@@ -29,6 +29,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+        <project.build.outputTimestamp>2025-11-17T00:00:00Z</project.build.outputTimestamp>
+        <airwallex.docker.image>airwallex/payment-service</airwallex.docker.image>
 
         <!-- Library versions -->
         <resilience4j.version>2.2.0</resilience4j.version>

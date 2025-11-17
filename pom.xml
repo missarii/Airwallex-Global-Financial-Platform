@@ -298,6 +298,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <excludedGroups>integration</excludedGroups>
+                    <trimStackTrace>false</trimStackTrace>
                     <argLine>-Djava.security.manager=disallow</argLine>
                 </configuration>
             </plugin>

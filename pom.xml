@@ -317,6 +317,10 @@
                     </execution>
                 </executions>
                 <configuration>
+                    <includes>
+                        <include>**/*IT.java</include>
+                        <include>**/*IntegrationTest.java</include>
+                    </includes>
                     <argLine>-Djava.security.manager=disallow</argLine>
                 </configuration>
             </plugin>

@@ -329,4 +329,13 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <!-- Local developer profile: verbose application logging -->
+        <profile>
+            <id>dev</id>
+            <properties>
+                <spring.profiles.active>dev</spring.profiles.active>
+                <logging.level.com.airwallex.payment>DEBUG</logging.level.com.airwallex.payment>
+            </properties>
+        </profile>
 </project>

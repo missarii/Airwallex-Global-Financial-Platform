@@ -11,3 +11,19 @@ target/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Local configuration & secrets (never commit credentials)
+.env
+.env.*
+!.env.example
+src/main/resources/application-local.yml
+
+# Runtime output
+logs/
+*.log
+hs_err_pid*
+
+# Build / test output
+build/
+coverage/
+*.exec

@@ -345,4 +345,13 @@
                 <spring.profiles.active>test</spring.profiles.active>
             </properties>
         </profile>
+        <!-- Release profile used by the deployment pipeline -->
+        <profile>
+            <id>prod</id>
+            <properties>
+                <spring.profiles.active>prod</spring.profiles.active>
+                <maven.compiler.showWarnings>true</maven.compiler.showWarnings>
+            </properties>
+        </profile>
+    </profiles>
 </project>

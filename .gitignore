@@ -27,3 +27,8 @@ hs_err_pid*
 build/
 coverage/
 *.exec
+
+# Container / orchestration local overrides
+docker-compose.override.yml
+k8s/dev/
+*.pid

@@ -338,4 +338,11 @@
                 <logging.level.com.airwallex.payment>DEBUG</logging.level.com.airwallex.payment>
             </properties>
         </profile>
+        <!-- Continuous integration profile used by the build pipeline -->
+        <profile>
+            <id>ci</id>
+            <properties>
+                <spring.profiles.active>test</spring.profiles.active>
+            </properties>
+        </profile>
 </project>

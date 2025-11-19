@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Migration scripts are immutable — always keep LF endings
+src/main/resources/db/migration/*.sql text eol=lf
+
+# Binary assets
+*.pdf binary
+*.jar binary
+
+# Keep the changelog merge-friendly
+CHANGELOG.md merge=union

@@ -1,7 +1,19 @@
 spring:
   application:
     name: airwallex-payment-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/airwallex_payments}
+    username: ${DB_USERNAME:airwallex}
+    password: ${DB_PASSWORD:airwallex}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: airwallex-payment-pool
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 3000
   # --- spring configuration (appended by progressive configuration commits) ---
+
 
 server:
   port: 8080

@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: airwallex-payment-service
+  # --- spring configuration (appended by progressive configuration commits) ---
+
+server:
+  port: 8080
+  shutdown: graceful
+  error:
+    include-message: always
+    include-binding-errors: always

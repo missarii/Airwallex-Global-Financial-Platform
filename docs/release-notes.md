@@ -4,3 +4,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 
 ## Unreleased
 - Payment instruction API returns 202 Accepted with the payment id
+- Idempotency replay returns the original payment for the same key

@@ -12,7 +12,22 @@ spring:
       minimum-idle: 5
       idle-timeout: 300000
       connection-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 30
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        query.in_clause_parameter_padding: true
   # --- spring configuration (appended by progressive configuration commits) ---
+
 
 
 server:

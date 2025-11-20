@@ -6,3 +6,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Payment instruction API returns 202 Accepted with the payment id
 - Idempotency replay returns the original payment for the same key
 - Idempotency conflict with a different payload returns HTTP 409
+- Payment order aggregate enforces the lifecycle state machine

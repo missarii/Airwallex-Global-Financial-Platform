@@ -60,7 +60,12 @@ spring:
         jwt:
           issuer-uri: ${JWT_ISSUER_URI:https://auth.airwallex.local/realms/partners}
           jwk-set-uri: ${JWT_JWK_SET_URI:https://auth.airwallex.local/realms/partners/protocol/openid-connect/certs}
-  # --- spring configuration (appended by progressive configuration commits) ---
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+
 
 
 

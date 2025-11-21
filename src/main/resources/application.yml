@@ -54,7 +54,14 @@ spring:
       ack-mode: manual_immediate
       concurrency: 3
       missing-topics-fatal: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:https://auth.airwallex.local/realms/partners}
+          jwk-set-uri: ${JWT_JWK_SET_URI:https://auth.airwallex.local/realms/partners/protocol/openid-connect/certs}
   # --- spring configuration (appended by progressive configuration commits) ---
+
 
 
 

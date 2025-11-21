@@ -91,3 +91,12 @@ airwallex:
     poll-interval-ms: 200
     # Retain processed rows for audit replay
     retention-days: 30
+  fees:
+    # Platform service fee expressed as a fraction (0.005 = 0.5%)
+    platform-percent: ${FEES_PLATFORM_PERCENT:0.005}
+    # Fixed SWIFT correspondent fee (AUD equivalent)
+    swift-fixed-aud: ${FEES_SWIFT_FIXED_AUD:15.00}
+    # Fixed local rail fee (AUD equivalent)
+    local-fixed-aud: ${FEES_LOCAL_FIXED_AUD:0.50}
+    # FX margin charged on top of the interbank rate
+    fx-margin-percent: ${FEES_FX_MARGIN_PERCENT:0.0025}

@@ -80,3 +80,14 @@ server:
   error:
     include-message: always
     include-binding-errors: always
+
+airwallex:
+  outbox:
+    # Number of outbox rows fetched per relay cycle
+    batch-size: ${OUTBOX_BATCH_SIZE:50}
+    # Events exceeding this attempt count are flagged for the DLQ
+    max-attempts: ${OUTBOX_MAX_ATTEMPTS:5}
+    # Poll interval in milliseconds for the relay scheduler
+    poll-interval-ms: 200
+    # Retain processed rows for audit replay
+    retention-days: 30

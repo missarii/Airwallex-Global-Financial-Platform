@@ -100,3 +100,15 @@ airwallex:
     local-fixed-aud: ${FEES_LOCAL_FIXED_AUD:0.50}
     # FX margin charged on top of the interbank rate
     fx-margin-percent: ${FEES_FX_MARGIN_PERCENT:0.0025}
+  rails:
+    # Highest preference first — internal rail is always preferred
+    preferred-order:
+      - INTERNAL
+      - LOCAL_AU_NPP
+      - LOCAL_UK_FPS
+      - LOCAL_EU_SEPA_INSTANT
+      - LOCAL_US_RTP
+      - LOCAL_SG_FAST
+      - SWIFT
+    recall-enabled: true
+    status-poll-seconds: 30

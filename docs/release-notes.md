@@ -8,3 +8,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Idempotency conflict with a different payload returns HTTP 409
 - Payment order aggregate enforces the lifecycle state machine
 - Illegal state transitions are rejected with HTTP 409
+- Sanctions screening failures are reported as HTTP 403 problems

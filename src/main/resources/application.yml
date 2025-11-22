@@ -112,3 +112,29 @@ airwallex:
       - SWIFT
     recall-enabled: true
     status-poll-seconds: 30
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      complianceService:
+        sliding-window-size: 20
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 5
+        automatic-transition-from-open-to-half-open-enabled: true
+      localRail:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 50
+        failure-rate-threshold: 60
+        wait-duration-in-open-state: 15s
+      swiftRail:
+        sliding-window-size: 30
+        failure-rate-threshold: 55
+        wait-duration-in-open-state: 45s
+  retry:
+    instances:
+      localRail:
+        max-attempts: 3
+        wait-duration: 250ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2

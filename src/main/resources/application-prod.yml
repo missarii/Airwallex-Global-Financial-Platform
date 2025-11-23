@@ -12,8 +12,20 @@ server:
     mime-types: application/json
   http2:
     enabled: true
+  tomcat:
+    remoteip:
+      protocol-header: X-Forwarded-Proto
+      remote-ip-header: X-Forwarded-For
+    threads:
+      max: 200
+      min-spare: 20
 
 airwallex:
   outbox:
     retention-days: 90
     max-attempts: 8
+
+management:
+  metrics:
+    tags:
+      environment: prod

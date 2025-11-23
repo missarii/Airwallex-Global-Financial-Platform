@@ -10,3 +10,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Illegal state transitions are rejected with HTTP 409
 - Sanctions screening failures are reported as HTTP 403 problems
 - AML velocity checks run before funds are reserved
+- Wallet reservations prevent double spending during execution

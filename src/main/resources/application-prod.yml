@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 50
+      minimum-idle: 10
+  jpa:
+    show-sql: false
+
+server:
+  compression:
+    enabled: true
+    mime-types: application/json
+  http2:
+    enabled: true
+
+airwallex:
+  outbox:
+    retention-days: 90
+    max-attempts: 8

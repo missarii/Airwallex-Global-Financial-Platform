@@ -10,6 +10,12 @@ spring:
 airwallex:
   outbox:
     poll-interval-ms: 100
+  rails:
+    recall-enabled: false
+    status-poll-seconds: 5
+  fees:
+    platform-percent: 0.0
+
 
 logging:
   level:

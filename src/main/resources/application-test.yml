@@ -20,3 +20,8 @@ airwallex:
 logging:
   level:
     com.airwallex.payment: WARN
+
+management:
+  health:
+    redis:
+      enabled: false

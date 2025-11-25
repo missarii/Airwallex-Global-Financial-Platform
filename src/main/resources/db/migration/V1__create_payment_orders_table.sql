@@ -24,3 +24,11 @@ ALTER TABLE payment_orders ADD COLUMN source_party_id     VARCHAR(128);
 ALTER TABLE payment_orders ADD COLUMN source_display_name VARCHAR(255);
 ALTER TABLE payment_orders ADD COLUMN source_wallet_id    VARCHAR(128);
 ALTER TABLE payment_orders ADD COLUMN source_country_code VARCHAR(3);
+
+-- Destination / beneficiary party
+ALTER TABLE payment_orders ADD COLUMN dest_party_id      VARCHAR(128);
+ALTER TABLE payment_orders ADD COLUMN dest_display_name  VARCHAR(255);
+ALTER TABLE payment_orders ADD COLUMN dest_wallet_id     VARCHAR(128);
+ALTER TABLE payment_orders ADD COLUMN dest_account_token VARCHAR(512);
+ALTER TABLE payment_orders ADD COLUMN dest_bank_code     VARCHAR(32);
+ALTER TABLE payment_orders ADD COLUMN dest_country_code  VARCHAR(3);

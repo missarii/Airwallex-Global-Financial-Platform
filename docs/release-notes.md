@@ -12,3 +12,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - AML velocity checks run before funds are reserved
 - Wallet reservations prevent double spending during execution
 - Reservations are released by saga compensation on failure
+- Reservations are settled and converted to ledger debits

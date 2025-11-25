@@ -32,3 +32,20 @@ ALTER TABLE payment_orders ADD COLUMN dest_wallet_id     VARCHAR(128);
 ALTER TABLE payment_orders ADD COLUMN dest_account_token VARCHAR(512);
 ALTER TABLE payment_orders ADD COLUMN dest_bank_code     VARCHAR(32);
 ALTER TABLE payment_orders ADD COLUMN dest_country_code  VARCHAR(3);
+
+-- Amounts (NUMERIC(21,6) preserves minor-unit precision across currencies)
+ALTER TABLE payment_orders ADD COLUMN source_amount   NUMERIC(21,6) NOT NULL DEFAULT 0;
+ALTER TABLE payment_orders ADD COLUMN source_currency VARCHAR(3)    NOT NULL DEFAULT 'USD';
+ALTER TABLE payment_orders ADD COLUMN dest_amount     NUMERIC(21,6);
+ALTER TABLE payment_orders ADD COLUMN dest_currency   VARCHAR(3);
+ALTER TABLE payment_orders ADD COLUMN total_fee       NUMERIC(21,6);
+ALTER TABLE payment_orders ADD COLUMN fee_currency    VARCHAR(3);
+
+-- FX rate lock
+ALTER TABLE payment_orders ADD COLUMN fx_required       BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE payment_orders ADD COLUMN fx_quote_id       UUID;
+ALTER TABLE payment_orders ADD COLUMN fx_client_rate    NUMERIC(21,10);
+ALTER TABLE payment_orders ADD COLUMN fx_interbank_rate NUMERIC(21,10);
+ALTER TABLE payment_orders ADD COLUMN fx_margin_percent NUMERIC(9,6);
+ALTER TABLE payment_orders ADD COLUMN fx_locked_at      TIMESTAMPTZ;
+ALTER TABLE payment_orders ADD COLUMN fx_expires_at     TIMESTAMPTZ;

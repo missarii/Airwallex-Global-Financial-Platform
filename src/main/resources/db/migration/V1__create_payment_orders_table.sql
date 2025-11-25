@@ -18,3 +18,9 @@ ALTER TABLE payment_orders ADD COLUMN payment_type VARCHAR(32) NOT NULL DEFAULT 
 ALTER TABLE payment_orders ADD COLUMN request_hash VARCHAR(64);
 ALTER TABLE payment_orders ADD COLUMN customer_id  VARCHAR(128) NOT NULL DEFAULT 'UNKNOWN';
 ALTER TABLE payment_orders ADD COLUMN saga_id      UUID;
+
+-- Source / payer party
+ALTER TABLE payment_orders ADD COLUMN source_party_id     VARCHAR(128);
+ALTER TABLE payment_orders ADD COLUMN source_display_name VARCHAR(255);
+ALTER TABLE payment_orders ADD COLUMN source_wallet_id    VARCHAR(128);
+ALTER TABLE payment_orders ADD COLUMN source_country_code VARCHAR(3);

@@ -18,3 +18,9 @@ CREATE TABLE ledger_entries (
     CONSTRAINT ck_ledger_amount_positive CHECK (amount > 0),
     CONSTRAINT fk_ledger_payment FOREIGN KEY (payment_order_id) REFERENCES payment_orders (id)
 );
+
+CREATE INDEX idx_le_wallet_posted ON ledger_entries (wallet_id, posted_at DESC);
+CREATE INDEX idx_le_payment       ON ledger_entries (payment_order_id);
+CREATE INDEX idx_le_value_date    ON ledger_entries (value_date);
+
+COMMENT ON TABLE ledger_entries IS 'Append-only audit trail; rows are never updated';

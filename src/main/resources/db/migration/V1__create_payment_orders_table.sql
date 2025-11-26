@@ -49,3 +49,26 @@ ALTER TABLE payment_orders ADD COLUMN fx_interbank_rate NUMERIC(21,10);
 ALTER TABLE payment_orders ADD COLUMN fx_margin_percent NUMERIC(9,6);
 ALTER TABLE payment_orders ADD COLUMN fx_locked_at      TIMESTAMPTZ;
 ALTER TABLE payment_orders ADD COLUMN fx_expires_at     TIMESTAMPTZ;
+
+-- Execution rail
+ALTER TABLE payment_orders ADD COLUMN selected_rail  VARCHAR(64);
+ALTER TABLE payment_orders ADD COLUMN rail_reference VARCHAR(128);
+
+-- Purpose / metadata
+ALTER TABLE payment_orders ADD COLUMN purpose_code VARCHAR(32);
+ALTER TABLE payment_orders ADD COLUMN description  VARCHAR(512);
+
+-- Risk & compliance
+ALTER TABLE payment_orders ADD COLUMN risk_score        NUMERIC(9,4);
+ALTER TABLE payment_orders ADD COLUMN sanctions_cleared BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE payment_orders ADD COLUMN aml_cleared       BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE payment_orders ADD COLUMN failure_reason    VARCHAR(1024);
+
+-- Settlement timestamps
+ALTER TABLE payment_orders ADD COLUMN executed_at TIMESTAMPTZ;
+ALTER TABLE payment_orders ADD COLUMN settled_at  TIMESTAMPTZ;
+
+CREATE INDEX idx_po_customer_id ON payment_orders (customer_id);
+CREATE INDEX idx_po_status      ON payment_orders (status);
+CREATE INDEX idx_po_saga_id     ON payment_orders (saga_id);
+CREATE INDEX idx_po_created_at  ON payment_orders (created_at DESC);

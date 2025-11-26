@@ -15,3 +15,10 @@ CREATE TABLE wallet_reservations (
     CONSTRAINT fk_wallet_reservations_payment
         FOREIGN KEY (payment_order_id) REFERENCES payment_orders (id) ON DELETE CASCADE
 );
+
+ALTER TABLE wallet_reservations
+    ADD CONSTRAINT ck_wallet_reservations_amount_non_negative CHECK (amount >= 0);
+
+CREATE INDEX idx_wr_payment_active ON wallet_reservations (payment_order_id, status);
+CREATE INDEX idx_wr_expires_at     ON wallet_reservations (expires_at);
+CREATE INDEX idx_wr_wallet_id      ON wallet_reservations (wallet_id);

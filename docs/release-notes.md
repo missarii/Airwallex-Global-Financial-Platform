@@ -13,3 +13,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Wallet reservations prevent double spending during execution
 - Reservations are released by saga compensation on failure
 - Reservations are settled and converted to ledger debits
+- FX quotes are locked before execution to avoid slippage

@@ -15,3 +15,12 @@ CREATE TABLE outbox_events (
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
     CONSTRAINT pk_outbox_events PRIMARY KEY (id)
 );
+
+CREATE INDEX idx_outbox_processed    ON outbox_events (processed);
+CREATE INDEX idx_outbox_event_type   ON outbox_events (event_type);
+CREATE INDEX idx_outbox_aggregate_id ON outbox_events (aggregate_id);
+CREATE INDEX idx_outbox_created_at   ON outbox_events (created_at);
+
+-- Partial index: only unprocessed rows are ever polled by the relay
+CREATE INDEX idx_outbox_pending ON outbox_events (created_at)
+    WHERE processed = false;

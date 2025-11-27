@@ -15,3 +15,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Reservations are settled and converted to ledger debits
 - FX quotes are locked before execution to avoid slippage
 - Expired FX quotes cannot be locked and fail fast
+- Platform fees are calculated as a configurable percentage

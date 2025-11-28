@@ -34,5 +34,28 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(InsufficientFundsException.class)
+    public ProblemDetail handleInsufficientFunds(InsufficientFundsException ex) {
+        log.info("Rejecting payment: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+        problem.setTitle("Insufficient funds");
+        problem.setProperty("walletId", ex.getWalletId());
+        problem.setProperty("requested", ex.getRequested().toString());
+        problem.setProperty("available", ex.getAvailable().toString());
+        return problem;
+    }
+
+    @ExceptionHandler(IdempotencyConflictException.class)
+    public ProblemDetail handleIdempotencyConflict(IdempotencyConflictException ex) {
+        log.warn("Idempotency conflict: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Idempotency key conflict");
+        problem.setProperty("idempotencyKey", ex.getIdempotencyKey());
+        return problem;
+    }
+
     // -- additional handlers are appended here --
+
 }

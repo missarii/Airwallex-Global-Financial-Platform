@@ -56,6 +56,29 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(SanctionsScreeningFailedException.class)
+    public ProblemDetail handleSanctionsFailure(SanctionsScreeningFailedException ex) {
+        log.warn("Sanctions screening blocked payment: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.FORBIDDEN, ex.getMessage());
+        problem.setTitle("Sanctions screening failed");
+        problem.setProperty("paymentId", ex.getPaymentId());
+        problem.setProperty("screeningProvider", ex.getScreeningProvider());
+        return problem;
+    }
+
+    @ExceptionHandler(PaymentLimitExceededException.class)
+    public ProblemDetail handleLimitExceeded(PaymentLimitExceededException ex) {
+        log.warn("Payment limit exceeded: {}", ex.getMessage());
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+        problem.setTitle("Payment limit exceeded");
+        problem.setProperty("limitType", ex.getLimitType());
+        problem.setProperty("detail", ex.getDetail());
+        return problem;
+    }
+
     // -- additional handlers are appended here --
+
 
 }

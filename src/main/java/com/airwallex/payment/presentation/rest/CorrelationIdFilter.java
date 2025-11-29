@@ -31,10 +31,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        String correlationId = request.getHeader(CORRELATION_HEADER);
-        if (correlationId == null || correlationId.isBlank()) {
-            correlationId = UUID.randomUUID().toString();
-        }
+        String correlationId = sanitise(request.getHeader(CORRELATION_HEADER));
 
         MDC.put(MDC_KEY, correlationId);
         response.setHeader(CORRELATION_HEADER, correlationId);

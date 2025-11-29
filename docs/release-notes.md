@@ -17,3 +17,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Expired FX quotes cannot be locked and fail fast
 - Platform fees are calculated as a configurable percentage
 - Fixed rail fees are configurable per environment
+- Rail routing prefers the internal rail for wallet transfers

@@ -46,5 +46,19 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         }
     }
 
+    /** Maximum length accepted for a client-supplied correlation id. */
+    private static final int MAX_CORRELATION_ID_LENGTH = 128;
+
+    private String sanitise(String correlationId) {
+        if (correlationId == null || correlationId.isBlank()) {
+            return UUID.randomUUID().toString();
+        }
+        String trimmed = correlationId.trim();
+        return trimmed.length() > MAX_CORRELATION_ID_LENGTH
+                ? trimmed.substring(0, MAX_CORRELATION_ID_LENGTH)
+                : trimmed;
+    }
+
     // -- additional filter behaviour is appended here --
+
 }

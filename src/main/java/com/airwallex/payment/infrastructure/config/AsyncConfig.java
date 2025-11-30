@@ -1,6 +1,7 @@
 package com.airwallex.payment.infrastructure.config;
 
 import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.task.TaskDecorator;
 import org.springframework.context.annotation.Configuration;
@@ -28,9 +29,9 @@ public class AsyncConfig {
     @Bean(name = "sagaExecutor")
     public Executor sagaExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setCorePoolSize(8);
-        executor.setMaxPoolSize(32);
-        executor.setQueueCapacity(500);
+        executor.setCorePoolSize(corePoolSize);
+        executor.setMaxPoolSize(maxPoolSize);
+        executor.setQueueCapacity(queueCapacity);
         executor.setKeepAliveSeconds(60);
         executor.setThreadNamePrefix("saga-");
         executor.setTaskDecorator(mdcTaskDecorator());
@@ -67,6 +68,15 @@ public class AsyncConfig {
         };
     }
 
-    // -- additional executor configuration is appended here --
+    /** Saga worker pool sizing — tuned per environment. */
+    @Value("${airwallex.saga.core-pool-size:8}")
+    private int corePoolSize;
+
+    @Value("${airwallex.saga.max-pool-size:32}")
+    private int maxPoolSize;
+
+    @Value("${airwallex.saga.queue-capacity:500}")
+    private int queueCapacity;
+
 
 }

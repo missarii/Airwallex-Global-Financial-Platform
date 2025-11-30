@@ -19,3 +19,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Fixed rail fees are configurable per environment
 - Rail routing prefers the internal rail for wallet transfers
 - Local rails are preferred over SWIFT where corridors allow
+- SWIFT submissions generate ISO 20022 gpi UETR references

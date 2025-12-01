@@ -39,6 +39,33 @@ public class KafkaTopicConfig {
                 .build();
     }
 
-    // -- additional topics are appended here --
+    /** Locked FX rate quotes — retained for dispute investigation. */
+    @Bean
+    public NewTopic fxRatesTopic() {
+        return TopicBuilder.name("airwallex.fx.rates")
+                .partitions(3)
+                .replicas(3)
+                .config("retention.ms", "1209600000")
+                .build();
+    }
+
+    /** Rail settlement confirmations consumed by the final Saga step. */
+    @Bean
+    public NewTopic settlementConfirmationsTopic() {
+        return TopicBuilder.name("airwallex.rails.settlement-confirmations")
+                .partitions(6)
+                .replicas(3)
+                .build();
+    }
+
+    /** Dead-letter topic for confirmations that could not be applied. */
+    @Bean
+    public NewTopic settlementConfirmationsDlqTopic() {
+        return TopicBuilder.name("airwallex.rails.settlement-confirmations.dlq")
+                .partitions(3)
+                .replicas(3)
+                .build();
+    }
+
 
 }

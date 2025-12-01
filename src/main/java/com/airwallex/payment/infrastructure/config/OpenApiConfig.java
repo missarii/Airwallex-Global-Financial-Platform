@@ -27,6 +27,9 @@ public class OpenApiConfig {
                         .description("REST contract for the BIAN-aligned real-time payment engine.")
                         .contact(new Contact()
                                 .name("Airwallex Platform Engineering")
-                                .email("platform-engineering@airwallex.local")));
+                                .email("platform-engineering@airwallex.local")))
+                .servers(List.of(
+                        new Server().url("https://api.airwallex.local").description("Production"),
+                        new Server().url("http://localhost:8080").description("Local development")));
     }
 }

@@ -30,6 +30,12 @@ public class OpenApiConfig {
                                 .email("platform-engineering@airwallex.local")))
                 .servers(List.of(
                         new Server().url("https://api.airwallex.local").description("Production"),
-                        new Server().url("http://localhost:8080").description("Local development")));
+                        new Server().url("http://localhost:8080").description("Local development")))
+                .components(new Components().addSecuritySchemes("bearerAuth",
+                        new SecurityScheme()
+                                .type(SecurityScheme.Type.HTTP)
+                                .scheme("bearer")
+                                .bearerFormat("JWT")))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
     }
 }

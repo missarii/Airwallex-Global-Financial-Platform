@@ -21,5 +21,24 @@ public class KafkaTopicConfig {
                 .build();
     }
 
+    /** Emitted once a payment reaches the SETTLED terminal state. */
+    @Bean
+    public NewTopic paymentSettledTopic() {
+        return TopicBuilder.name("airwallex.payments.settled")
+                .partitions(6)
+                .replicas(3)
+                .build();
+    }
+
+    /** Emitted when a payment fails or is compensated by the Saga. */
+    @Bean
+    public NewTopic paymentFailedTopic() {
+        return TopicBuilder.name("airwallex.payments.failed")
+                .partitions(3)
+                .replicas(3)
+                .build();
+    }
+
     // -- additional topics are appended here --
+
 }

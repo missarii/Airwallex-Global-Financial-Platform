@@ -28,6 +28,8 @@ public class RailHealthIndicator implements HealthIndicator {
         }
         return Health.up()
                 .withDetail("railCount", rails.size())
+                .withDetail("internalRailAvailable", rails.contains("INTERNAL"))
+                .withDetail("swiftRailAvailable", rails.contains("SWIFT"))
                 .withDetail("rails", rails)
                 .build();
     }

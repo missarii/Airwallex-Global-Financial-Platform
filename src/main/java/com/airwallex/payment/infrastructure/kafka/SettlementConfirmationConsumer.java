@@ -7,6 +7,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 
@@ -25,13 +26,16 @@ public class SettlementConfirmationConsumer {
     private final PaymentSagaOrchestrator sagaOrchestrator;
     private final ObjectMapper objectMapper;
     private final MeterRegistry meterRegistry;
+    private final KafkaTemplate<String, String> kafkaTemplate;
 
     public SettlementConfirmationConsumer(PaymentSagaOrchestrator sagaOrchestrator,
                                           ObjectMapper objectMapper,
-                                          MeterRegistry meterRegistry) {
+                                          MeterRegistry meterRegistry,
+                                          KafkaTemplate<String, String> kafkaTemplate) {
         this.sagaOrchestrator = sagaOrchestrator;
         this.objectMapper = objectMapper;
         this.meterRegistry = meterRegistry;
+        this.kafkaTemplate = kafkaTemplate;
     }
 
     @KafkaListener(
@@ -47,6 +51,16 @@ public class SettlementConfirmationConsumer {
         } catch (Exception ex) {
             log.error("Failed to process settlement confirmation payload={}", payload, ex);
             meterRegistry.counter("settlement.confirmations.failed").increment();
+            forwardToDeadLetter(payload, ex);
+        }
+    }
+
+    /** Routes an unprocessable confirmation to the DLQ for manual replay. */
+    private void forwardToDeadLetter(String payload, Exception cause) {
+        try {
+            kafkaTemplate.send(DLQ_TOPIC, "settlement-confirmation", payload);
+        } catch (Exception sendFailure) {
+            log.error("Unable to forward settlement confirmation to the DLQ", sendFailure);
         }
     }
 
@@ -60,6 +74,10 @@ public class SettlementConfirmationConsumer {
         return UUID.fromString(paymentId);
     }
 
+    private static final String DLQ_TOPIC =
+            "airwallex.rails.settlement-confirmations.dlq";
+
     // -- additional consumer behaviour is appended here --
+
 
 }

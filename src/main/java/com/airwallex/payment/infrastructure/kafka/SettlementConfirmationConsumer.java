@@ -39,8 +39,7 @@ public class SettlementConfirmationConsumer {
             groupId = "${spring.kafka.consumer.group-id:airwallex-payment-service}")
     public void onMessage(String payload, Acknowledgment ack) {
         try {
-            JsonNode node = objectMapper.readTree(payload);
-            UUID paymentId = UUID.fromString(node.path("paymentId").asText());
+            UUID paymentId = parsePaymentId(payload);
             log.info("Settlement confirmation received paymentId={}", paymentId);
             sagaOrchestrator.settle(paymentId);
             meterRegistry.counter("settlement.confirmations.consumed").increment();
@@ -51,5 +50,16 @@ public class SettlementConfirmationConsumer {
         }
     }
 
+    /** Extracts and validates the payment id from a confirmation payload. */
+    private UUID parsePaymentId(String payload) throws Exception {
+        JsonNode node = objectMapper.readTree(payload);
+        String paymentId = node.path("paymentId").asText(null);
+        if (paymentId == null || paymentId.isBlank()) {
+            throw new IllegalArgumentException("Settlement confirmation is missing paymentId");
+        }
+        return UUID.fromString(paymentId);
+    }
+
     // -- additional consumer behaviour is appended here --
+
 }

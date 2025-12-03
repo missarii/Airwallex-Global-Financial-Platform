@@ -47,6 +47,31 @@ public final class PaymentReferenceGenerator {
         return reference.toString();
     }
 
-    // -- additional generator behaviour is appended here --
+    /**
+     * Returns true when the value matches the generated reference format.
+     * Used to reject free-text support input before a database lookup.
+     */
+    public static boolean isValid(String reference) {
+        if (reference == null) {
+            return false;
+        }
+        String[] parts = reference.trim().split("-");
+        if (parts.length != 3) {
+            return false;
+        }
+        if (parts[0].length() < 2 || parts[0].length() > 8) {
+            return false;
+        }
+        if (parts[1].length() != 8 || parts[2].length() != SUFFIX_LENGTH) {
+            return false;
+        }
+        for (char c : parts[1].toCharArray()) {
+            if (!Character.isDigit(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 
 }

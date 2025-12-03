@@ -1,6 +1,7 @@
 package com.airwallex.payment.infrastructure.observability;
 
 import com.airwallex.payment.infrastructure.persistence.repository.OutboxEventRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.health.Health;
 import org.springframework.boot.actuate.health.HealthIndicator;
 import org.springframework.stereotype.Component;
@@ -14,7 +15,8 @@ import org.springframework.stereotype.Component;
 public class OutboxBacklogHealthIndicator implements HealthIndicator {
 
     /** Anything above this count is treated as an incident. */
-    private static final int DEGRADED_THRESHOLD = 100;
+    @Value("${airwallex.outbox.degraded-threshold:100}")
+    private int degradedThreshold;
 
     private final OutboxEventRepository outboxRepository;
 
@@ -26,7 +28,7 @@ public class OutboxBacklogHealthIndicator implements HealthIndicator {
     public Health health() {
         int poisoned = outboxRepository
                 .findByProcessedFalseAndAttemptCountGreaterThan(3).size();
-        if (poisoned > DEGRADED_THRESHOLD) {
+        if (poisoned > degradedThreshold) {
             return Health.down().withDetail("poisonedEvents", poisoned).build();
         }
         return Health.up().withDetail("poisonedEvents", poisoned).build();

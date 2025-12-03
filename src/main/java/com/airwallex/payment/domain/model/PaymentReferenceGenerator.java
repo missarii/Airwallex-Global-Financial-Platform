@@ -28,5 +28,25 @@ public final class PaymentReferenceGenerator {
         return next("AWX");
     }
 
+    /**
+     * Generates a reference with a caller-supplied prefix (for example a
+     * partner code such as {@code ONS} for Onsolve-managed tenants).
+     */
+    public static String next(String prefix) {
+        String normalised = prefix == null ? "" : prefix.trim().toUpperCase(Locale.ROOT);
+        if (normalised.isEmpty()) {
+            throw new IllegalArgumentException("prefix must not be blank");
+        }
+        StringBuilder reference = new StringBuilder(normalised)
+                .append('-')
+                .append(LocalDate.now().format(DATE))
+                .append('-');
+        for (int i = 0; i < SUFFIX_LENGTH; i++) {
+            reference.append(ALPHABET[RANDOM.nextInt(ALPHABET.length)]);
+        }
+        return reference.toString();
+    }
+
     // -- additional generator behaviour is appended here --
+
 }

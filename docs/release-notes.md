@@ -22,3 +22,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - SWIFT submissions generate ISO 20022 gpi UETR references
 - Unsupported rail corridors fail fast instead of retrying
 - Circuit breakers protect local rail submissions
+- Circuit breakers protect SWIFT submissions

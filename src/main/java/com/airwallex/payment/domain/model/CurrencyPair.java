@@ -34,5 +34,16 @@ public record CurrencyPair(String base, String quote) {
         return base.equals(quote);
     }
 
+    /** Returns the inverse pair (quote / base). */
+    public CurrencyPair inverse() {
+        return new CurrencyPair(quote, base);
+    }
+
+    @Override
+    public String toString() {
+        return base + "/" + quote;
+    }
+
     // -- additional pair behaviour is appended here --
+
 }

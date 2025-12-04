@@ -23,5 +23,17 @@ public enum SagaStep {
         return this != SETTLE;
     }
 
-    // -- additional saga-step helpers are appended here --
+    /**
+     * Returns the order in which compensation steps must run — the reverse
+     * of the forward declaration order.
+     */
+    public static SagaStep[] compensationOrder() {
+        SagaStep[] forward = values();
+        SagaStep[] reversed = new SagaStep[forward.length];
+        for (int i = 0; i < forward.length; i++) {
+            reversed[i] = forward[forward.length - 1 - i];
+        }
+        return reversed;
+    }
+
 }

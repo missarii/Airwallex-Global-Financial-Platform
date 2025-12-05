@@ -24,5 +24,22 @@ class MoneyTest {
         assertEquals(Money.of(15, "USD"), total);
     }
 
+    @Test
+    @DisplayName("Subtracting more than the balance is rejected")
+    void rejectsNegativeSubtractionResult() {
+        Money five = Money.of(5, "USD");
+        Money ten = Money.of(10, "USD");
+        assertThrows(IllegalArgumentException.class, () -> five.subtract(ten));
+    }
+
+    @Test
+    @DisplayName("Arithmetic across currencies is rejected")
+    void rejectsCurrencyMismatch() {
+        Money usd = Money.of(1, "USD");
+        Money aud = Money.of(1, "AUD");
+        assertThrows(IllegalArgumentException.class, () -> usd.add(aud));
+    }
+
     // -- additional money tests are appended here --
+
 }

@@ -25,3 +25,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Circuit breakers protect SWIFT submissions
 - Compliance screening runs behind a circuit breaker with a fallback
 - Retries use exponential backoff for local rail submissions
+- Domain events are written to the outbox in the business transaction

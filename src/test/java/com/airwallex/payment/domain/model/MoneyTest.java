@@ -40,6 +40,28 @@ class MoneyTest {
         assertThrows(IllegalArgumentException.class, () -> usd.add(aud));
     }
 
+    @Test
+    @DisplayName("Multiplication rounds half-even")
+    void multipliesWithHalfEvenRounding() {
+        assertEquals(Money.of(new BigDecimal("3.33"), "USD"),
+                Money.of(10, "USD").multiply(new BigDecimal("0.333")));
+    }
+
+    @Test
+    @DisplayName("Conversion applies the supplied rate")
+    void convertsUsingSuppliedRate() {
+        Money converted = Money.of(100, "USD").convert("AUD", new BigDecimal("1.52"));
+        assertEquals(Money.of(new BigDecimal("152.00"), "AUD"), converted);
+    }
+
+    @Test
+    @DisplayName("Non-positive conversion rates are rejected")
+    void rejectsNonPositiveRate() {
+        Money usd = Money.of(1, "USD");
+        assertThrows(IllegalArgumentException.class, () -> usd.convert("AUD", BigDecimal.ZERO));
+    }
+
     // -- additional money tests are appended here --
+
 
 }

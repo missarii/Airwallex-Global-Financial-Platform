@@ -61,7 +61,27 @@ class MoneyTest {
         assertThrows(IllegalArgumentException.class, () -> usd.convert("AUD", BigDecimal.ZERO));
     }
 
-    // -- additional money tests are appended here --
+    @Test
+    @DisplayName("Minor units honour zero-decimal currencies")
+    void toMinorUnitsForZeroDecimalCurrency() {
+        assertEquals(1000L, Money.of(1000, "JPY").toMinorUnits());
+    }
+
+    @Test
+    @DisplayName("Minor units honour two-decimal currencies")
+    void toMinorUnitsForTwoDecimalCurrency() {
+        assertEquals(1050L, Money.of(new BigDecimal("10.50"), "USD").toMinorUnits());
+    }
+
+    @Test
+    @DisplayName("Negative amounts are rejected while zero is allowed")
+    void rejectsNegativeAmountAndDetectsZero() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Money.of(new BigDecimal("-1"), "USD"));
+        assertTrue(Money.zero("USD").isZero());
+        assertEquals("USD 0.00", Money.zero("USD").toString());
+    }
+
 
 
 }

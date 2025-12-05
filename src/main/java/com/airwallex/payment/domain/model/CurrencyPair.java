@@ -44,6 +44,20 @@ public record CurrencyPair(String base, String quote) {
         return base + "/" + quote;
     }
 
-    // -- additional pair behaviour is appended here --
+    /**
+     * Parses the {@code BASE/QUOTE} notation used by FX quote APIs.
+     *
+     * @throws IllegalArgumentException when the notation is malformed
+     */
+    public static CurrencyPair parse(String pair) {
+        Objects.requireNonNull(pair, "pair must not be null");
+        String[] legs = pair.trim().toUpperCase(Locale.ROOT).split("/");
+        if (legs.length != 2) {
+            throw new IllegalArgumentException(
+                    "Currency pair must use BASE/QUOTE notation but was: " + pair);
+        }
+        return new CurrencyPair(legs[0], legs[1]);
+    }
+
 
 }

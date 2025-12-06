@@ -63,7 +63,24 @@ class PaymentStatusTest {
         assertDoesNotThrow(() -> PaymentStatus.SENT.assertCanTransitionTo(PaymentStatus.FAILED));
     }
 
-    // -- additional status tests are appended here --
+    @Test
+    @DisplayName("Skipped transitions are rejected with a descriptive message")
+    void rejectsIllegalTransitions() {
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> PaymentStatus.INITIATED.assertCanTransitionTo(PaymentStatus.SETTLED));
+        assertTrue(failure.getMessage().contains("Illegal payment status transition"));
+        assertThrows(IllegalStateException.class,
+                () -> PaymentStatus.SETTLED.assertCanTransitionTo(PaymentStatus.FAILED));
+    }
+
+    @Test
+    @DisplayName("Only a settled payment can be reversed")
+    void allowsReversalOnlyFromSettled() {
+        assertDoesNotThrow(() -> PaymentStatus.SETTLED.assertCanTransitionTo(PaymentStatus.REVERSED));
+        assertThrows(IllegalStateException.class,
+                () -> PaymentStatus.CANCELLED.assertCanTransitionTo(PaymentStatus.REVERSED));
+    }
+
 
 
 }

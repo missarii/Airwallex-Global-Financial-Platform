@@ -19,5 +19,30 @@ class PaymentStatusTest {
         assertFalse(PaymentStatus.EXECUTING.isTerminal());
     }
 
+    @Test
+    @DisplayName("Active states cover the whole happy path")
+    void identifiesActiveStates() {
+        PaymentStatus[] active = {
+            PaymentStatus.INITIATED, PaymentStatus.VALIDATING, PaymentStatus.VALIDATED,
+            PaymentStatus.AUTHORISING, PaymentStatus.AUTHORISED, PaymentStatus.EXECUTING,
+            PaymentStatus.SENT, PaymentStatus.SETTLING
+        };
+        for (PaymentStatus status : active) {
+            assertTrue(status.isActive(), status + " should be active");
+        }
+        assertFalse(PaymentStatus.SETTLED.isActive());
+    }
+
+    @Test
+    @DisplayName("Only pre-execution states are cancellable")
+    void identifiesCancellableStates() {
+        assertTrue(PaymentStatus.INITIATED.isCancellable());
+        assertTrue(PaymentStatus.VALIDATED.isCancellable());
+        assertTrue(PaymentStatus.AUTHORISED.isCancellable());
+        assertFalse(PaymentStatus.SENT.isCancellable());
+        assertFalse(PaymentStatus.SETTLED.isCancellable());
+    }
+
     // -- additional status tests are appended here --
+
 }

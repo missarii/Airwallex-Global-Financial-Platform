@@ -43,6 +43,27 @@ class PaymentStatusTest {
         assertFalse(PaymentStatus.SETTLED.isCancellable());
     }
 
+    @Test
+    @DisplayName("Happy-path transitions are permitted")
+    void allowsHappyPathTransitions() {
+        assertDoesNotThrow(() -> PaymentStatus.INITIATED.assertCanTransitionTo(PaymentStatus.VALIDATING));
+        assertDoesNotThrow(() -> PaymentStatus.VALIDATING.assertCanTransitionTo(PaymentStatus.VALIDATED));
+        assertDoesNotThrow(() -> PaymentStatus.VALIDATED.assertCanTransitionTo(PaymentStatus.AUTHORISING));
+        assertDoesNotThrow(() -> PaymentStatus.AUTHORISING.assertCanTransitionTo(PaymentStatus.AUTHORISED));
+        assertDoesNotThrow(() -> PaymentStatus.AUTHORISED.assertCanTransitionTo(PaymentStatus.EXECUTING));
+        assertDoesNotThrow(() -> PaymentStatus.EXECUTING.assertCanTransitionTo(PaymentStatus.SENT));
+        assertDoesNotThrow(() -> PaymentStatus.SENT.assertCanTransitionTo(PaymentStatus.SETTLING));
+        assertDoesNotThrow(() -> PaymentStatus.SETTLING.assertCanTransitionTo(PaymentStatus.SETTLED));
+    }
+
+    @Test
+    @DisplayName("Any active state may fail")
+    void allowsFailureFromActiveStates() {
+        assertDoesNotThrow(() -> PaymentStatus.AUTHORISING.assertCanTransitionTo(PaymentStatus.FAILED));
+        assertDoesNotThrow(() -> PaymentStatus.SENT.assertCanTransitionTo(PaymentStatus.FAILED));
+    }
+
     // -- additional status tests are appended here --
+
 
 }

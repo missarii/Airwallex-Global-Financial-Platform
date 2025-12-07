@@ -28,5 +28,15 @@ class FxQuoteTest {
         assertFalse(fresh.isValid());
     }
 
+    @Test
+    @DisplayName("Locking marks the quote valid")
+    void lockingMarksQuoteValid() {
+        FxQuote locked = quote(Instant.now().plusSeconds(60)).lock();
+        assertTrue(locked.isLocked());
+        assertNotNull(locked.lockedAt());
+        assertTrue(locked.isValid());
+    }
+
     // -- additional fx-quote tests are appended here --
+
 }

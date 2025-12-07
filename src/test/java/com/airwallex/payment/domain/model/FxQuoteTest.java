@@ -1,0 +1,32 @@
+package com.airwallex.payment.domain.model;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class FxQuoteTest {
+
+    private static FxQuote quote(Instant expiresAt) {
+        return new FxQuote(
+                UUID.randomUUID(), "AUD", "USD",
+                new BigDecimal("0.6600"), new BigDecimal("0.6633"), new BigDecimal("0.005"),
+                Money.of(1000, "AUD"), Money.of(new BigDecimal("663.30"), "USD"),
+                expiresAt, null);
+    }
+
+    @Test
+    @DisplayName("A fresh quote is unlocked and therefore not usable yet")
+    void freshQuoteIsUnlocked() {
+        FxQuote fresh = quote(Instant.now().plusSeconds(60));
+        assertFalse(fresh.isLocked());
+        assertFalse(fresh.isExpired());
+        assertFalse(fresh.isValid());
+    }
+
+    // -- additional fx-quote tests are appended here --
+}

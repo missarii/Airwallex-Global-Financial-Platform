@@ -33,6 +33,12 @@ class PaymentTypeTest {
         assertEquals(7, PaymentType.values().length);
     }
 
-    // -- additional payment-type tests are appended here --
+    @Test
+    @DisplayName("Unknown type names are rejected")
+    void rejectsUnknownTypeName() {
+        assertThrows(IllegalArgumentException.class,
+                () -> PaymentType.valueOf("BITCOIN_PAYOUT"));
+    }
+
 
 }

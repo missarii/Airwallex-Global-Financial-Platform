@@ -24,5 +24,15 @@ class PaymentTypeTest {
         assertFalse(PaymentType.REVERSAL.isExternal());
     }
 
+    @Test
+    @DisplayName("Every declared type round-trips through valueOf")
+    void roundTripsThroughValueOf() {
+        for (PaymentType type : PaymentType.values()) {
+            assertEquals(type, PaymentType.valueOf(type.name()));
+        }
+        assertEquals(7, PaymentType.values().length);
+    }
+
     // -- additional payment-type tests are appended here --
+
 }

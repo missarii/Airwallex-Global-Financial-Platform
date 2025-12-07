@@ -28,3 +28,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Domain events are written to the outbox in the business transaction
 - Outbox events are relayed to Kafka with at-least-once delivery
 - Outbox events exceeding the retry threshold are quarantined in the DLQ
+- Settlement confirmations are consumed from Kafka to finish the saga

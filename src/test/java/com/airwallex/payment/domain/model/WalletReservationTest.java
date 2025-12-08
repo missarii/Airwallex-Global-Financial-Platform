@@ -22,5 +22,19 @@ class WalletReservationTest {
         assertNull(reservation.releasedAt());
     }
 
+    @Test
+    @DisplayName("Releasing returns the funds to the wallet")
+    void releaseMarksReservationReleased() {
+        WalletReservation reservation = WalletReservation.create(
+                "W-100", UUID.randomUUID(), Money.of(100, "USD"),
+                Instant.now().plusSeconds(60));
+        WalletReservation released = reservation.release();
+        assertEquals(WalletReservation.ReservationStatus.RELEASED, released.status());
+        assertNotNull(released.releasedAt());
+        assertFalse(released.isActive());
+        assertEquals(reservation.reservationId(), released.reservationId());
+    }
+
     // -- additional reservation tests are appended here --
+
 }

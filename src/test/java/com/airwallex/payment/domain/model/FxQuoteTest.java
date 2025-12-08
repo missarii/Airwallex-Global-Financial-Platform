@@ -45,7 +45,18 @@ class FxQuoteTest {
         assertThrows(IllegalStateException.class, expired::lock);
     }
 
-    // -- additional fx-quote tests are appended here --
+    @Test
+    @DisplayName("Locking preserves amounts, rates and currencies")
+    void lockingPreservesAmountsAndRates() {
+        FxQuote locked = quote(Instant.now().plusSeconds(60)).lock();
+        assertEquals(Money.of(1000, "AUD"), locked.sourceAmount());
+        assertEquals(Money.of(new BigDecimal("663.30"), "USD"), locked.targetAmount());
+        assertEquals(new BigDecimal("0.6633"), locked.clientRate());
+        assertEquals(new BigDecimal("0.6600"), locked.interBankRate());
+        assertEquals("AUD", locked.sourceCurrency());
+        assertEquals("USD", locked.targetCurrency());
+    }
+
 
 
 }

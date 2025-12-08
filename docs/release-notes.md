@@ -29,3 +29,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Outbox events are relayed to Kafka with at-least-once delivery
 - Outbox events exceeding the retry threshold are quarantined in the DLQ
 - Settlement confirmations are consumed from Kafka to finish the saga
+- Unprocessable settlement confirmations are forwarded to a DLQ topic

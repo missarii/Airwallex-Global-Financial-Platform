@@ -37,6 +37,15 @@ class FxQuoteTest {
         assertTrue(locked.isValid());
     }
 
+    @Test
+    @DisplayName("An expired quote cannot be locked")
+    void expiredQuoteCannotBeLocked() {
+        FxQuote expired = quote(Instant.now().minusSeconds(5));
+        assertTrue(expired.isExpired());
+        assertThrows(IllegalStateException.class, expired::lock);
+    }
+
     // -- additional fx-quote tests are appended here --
+
 
 }

@@ -24,5 +24,18 @@ class LedgerEntryTest {
         assertEquals(paymentId, debit.paymentOrderId());
     }
 
+    @Test
+    @DisplayName("Balances and timestamps are recorded")
+    void recordsBalancesAndTimestamps() {
+        LedgerEntry entry = LedgerEntry.debit(UUID.randomUUID(), "W-1", Money.of(50, "AUD"),
+                new BigDecimal("150.00"), new BigDecimal("100.00"), "Payout");
+        assertEquals(new BigDecimal("150.00"), entry.balanceBefore());
+        assertEquals(new BigDecimal("100.00"), entry.balanceAfter());
+        assertNotNull(entry.postedAt());
+        assertNotNull(entry.valueDate());
+        assertNotNull(entry.entryId());
+    }
+
     // -- additional ledger tests are appended here --
+
 }

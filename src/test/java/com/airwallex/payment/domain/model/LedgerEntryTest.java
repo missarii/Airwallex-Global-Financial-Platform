@@ -36,6 +36,16 @@ class LedgerEntryTest {
         assertNotNull(entry.entryId());
     }
 
-    // -- additional ledger tests are appended here --
+    @Test
+    @DisplayName("Every entry receives a unique identifier")
+    void everyEntryGetsUniqueId() {
+        UUID paymentId = UUID.randomUUID();
+        LedgerEntry first = LedgerEntry.credit(paymentId, "W-1", Money.of(1, "USD"),
+                BigDecimal.ZERO, BigDecimal.ONE, "first");
+        LedgerEntry second = LedgerEntry.credit(paymentId, "W-1", Money.of(1, "USD"),
+                BigDecimal.ZERO, BigDecimal.ONE, "second");
+        assertNotEquals(first.entryId(), second.entryId());
+    }
+
 
 }

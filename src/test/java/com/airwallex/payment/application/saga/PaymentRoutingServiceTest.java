@@ -78,7 +78,26 @@ class PaymentRoutingServiceTest {
         assertTrue(failure.getMessage().contains("No rail available"));
     }
 
-    // -- additional routing tests are appended here --
+    @Test
+    @DisplayName("Internal payments fail when the internal rail is missing")
+    void failsWhenInternalRailMissing() {
+        PaymentOrder order = order(PaymentType.INTERNAL_WALLET, "AUD", "AU");
+        List<PaymentRailPort> rails = List.of(localRail, swiftRail);
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> routingService.selectRail(order, rails));
+        assertTrue(failure.getMessage().contains("INTERNAL rail not registered"));
+    }
+
+    @Test
+    @DisplayName("Explicit SWIFT payments fail when the corridor is unsupported")
+    void failsWhenSwiftUnavailableForCorridor() {
+        PaymentOrder order = order(PaymentType.SWIFT, "AUD", null);
+        List<PaymentRailPort> rails = List.of(internalRail, swiftRail);
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> routingService.selectRail(order, rails));
+        assertTrue(failure.getMessage().contains("SWIFT rail not available"));
+    }
+
 
 
 }

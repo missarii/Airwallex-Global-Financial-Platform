@@ -68,6 +68,17 @@ class PaymentRoutingServiceTest {
         assertEquals("SWIFT", selected.railId());
     }
 
+    @Test
+    @DisplayName("Routing fails when no rail supports the corridor")
+    void failsWhenNoRailSupportsCorridor() {
+        PaymentOrder order = order(PaymentType.LOCAL_RAIL, "AUD", "ZZ");
+        List<PaymentRailPort> rails = List.of(internalRail, localRail);
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> routingService.selectRail(order, rails));
+        assertTrue(failure.getMessage().contains("No rail available"));
+    }
+
     // -- additional routing tests are appended here --
+
 
 }

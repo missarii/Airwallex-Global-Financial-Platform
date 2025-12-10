@@ -31,6 +31,14 @@ class PaymentPartyTest {
         assertFalse(party.isInternal());
     }
 
-    // -- additional party tests are appended here --
+    @Test
+    @DisplayName("Account types round-trip through valueOf")
+    void accountTypesRoundTrip() {
+        for (PaymentParty.AccountType type : PaymentParty.AccountType.values()) {
+            assertEquals(type, PaymentParty.AccountType.valueOf(type.name()));
+        }
+        assertEquals(4, PaymentParty.AccountType.values().length);
+    }
+
 
 }

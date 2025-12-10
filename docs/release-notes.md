@@ -31,3 +31,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Settlement confirmations are consumed from Kafka to finish the saga
 - Unprocessable settlement confirmations are forwarded to a DLQ topic
 - Settlement finalisation is idempotent and audited
+- Payment settlement publishes PAYMENT_SETTLED with rail reference

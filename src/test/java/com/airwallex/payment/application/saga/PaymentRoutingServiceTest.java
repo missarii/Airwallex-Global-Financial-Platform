@@ -50,5 +50,24 @@ class PaymentRoutingServiceTest {
         assertEquals("SWIFT", selected.railId());
     }
 
+    @Test
+    @DisplayName("Local rails are used when no faster option is registered")
+    void selectsLocalRailWhenOnlyLocalIsAvailable() {
+        PaymentOrder order = order(PaymentType.LOCAL_RAIL, "AUD", "AU");
+        PaymentRailPort selected = routingService.selectRail(order,
+                List.of(internalRail, localRail));
+        assertEquals("LOCAL_RAIL", selected.railId());
+    }
+
+    @Test
+    @DisplayName("SWIFT is used when no local rail covers the corridor")
+    void fallsBackToSwiftForUnsupportedCorridors() {
+        PaymentOrder order = order(PaymentType.LOCAL_RAIL, "AUD", "ZZ");
+        PaymentRailPort selected = routingService.selectRail(order,
+                List.of(internalRail, localRail, swiftRail));
+        assertEquals("SWIFT", selected.railId());
+    }
+
     // -- additional routing tests are appended here --
+
 }

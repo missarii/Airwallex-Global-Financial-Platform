@@ -55,7 +55,14 @@ class FeeCalculationServiceTest {
         assertEquals(Money.of(new BigDecimal("1.00"), "AUD"), fee);
     }
 
-    // -- additional fee tests are appended here --
+    @Test
+    @DisplayName("A zero amount yields a zero fee in the source currency")
+    void zeroAmountYieldsZeroFee() {
+        Money fee = feeService.calculateTotalFee(order(PaymentType.INTERNAL_WALLET, "0.00"));
+        assertTrue(fee.isZero());
+        assertEquals("AUD", fee.currencyCode());
+    }
+
 
 
 }

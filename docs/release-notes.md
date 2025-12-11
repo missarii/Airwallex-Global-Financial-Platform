@@ -33,3 +33,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Settlement finalisation is idempotent and audited
 - Payment settlement publishes PAYMENT_SETTLED with rail reference
 - Payment failures publish PAYMENT_FAILED with the previous status
+- Reversals are supported only from the settled state

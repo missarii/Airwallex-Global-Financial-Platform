@@ -48,6 +48,14 @@ class FeeCalculationServiceTest {
         assertEquals(Money.of(new BigDecimal("20.00"), "AUD"), fee);
     }
 
+    @Test
+    @DisplayName("Local rail payments add the fixed local fee")
+    void localRailFeeAddsFixedRailFee() {
+        Money fee = feeService.calculateTotalFee(order(PaymentType.LOCAL_RAIL, "100.00"));
+        assertEquals(Money.of(new BigDecimal("1.00"), "AUD"), fee);
+    }
+
     // -- additional fee tests are appended here --
+
 
 }

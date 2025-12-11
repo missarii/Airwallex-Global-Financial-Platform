@@ -41,5 +41,13 @@ class FeeCalculationServiceTest {
         assertEquals(Money.of(new BigDecimal("5.00"), "AUD"), fee);
     }
 
+    @Test
+    @DisplayName("SWIFT payments add the fixed correspondent fee")
+    void swiftFeeAddsFixedRailFee() {
+        Money fee = feeService.calculateTotalFee(order(PaymentType.SWIFT, "1000.00"));
+        assertEquals(Money.of(new BigDecimal("20.00"), "AUD"), fee);
+    }
+
     // -- additional fee tests are appended here --
+
 }

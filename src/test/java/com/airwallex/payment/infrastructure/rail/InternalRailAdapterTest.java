@@ -37,5 +37,18 @@ class InternalRailAdapterTest {
         assertNotNull(status.updatedAt());
     }
 
-    // -- additional internal rail tests are appended here --
+    @Test
+    @DisplayName("Internal transfers cannot be recalled")
+    void recallIsNotSupported() {
+        assertEquals("INTERNAL", adapter.railId());
+        assertFalse(adapter.recall("INT-ABCDEF12", "customer request"));
+    }
+
+    @Test
+    @DisplayName("The internal rail supports every currency corridor")
+    void supportsAllCorridors() {
+        assertTrue(adapter.supports("AUD", "AUD", "AU"));
+        assertTrue(adapter.supports("USD", "EUR", null));
+    }
+
 }

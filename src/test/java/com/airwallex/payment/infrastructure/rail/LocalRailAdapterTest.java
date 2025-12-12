@@ -36,5 +36,14 @@ class LocalRailAdapterTest {
         assertTrue(adapter.supports("EUR", "EUR", "DE"));
     }
 
+    @Test
+    @DisplayName("Unsupported countries and currency pairs are rejected")
+    void rejectsUnsupportedCorridors() {
+        assertFalse(adapter.supports("AUD", "AUD", "ZZ"));
+        assertFalse(adapter.supports("AUD", "USD", "AU"));
+        assertFalse(adapter.supports("AUD", "AUD", null));
+    }
+
     // -- additional local rail tests are appended here --
+
 }

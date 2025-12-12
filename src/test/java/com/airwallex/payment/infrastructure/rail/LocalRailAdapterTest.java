@@ -1,0 +1,40 @@
+package com.airwallex.payment.infrastructure.rail;
+
+import com.airwallex.payment.application.port.outbound.PaymentRailPort;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class LocalRailAdapterTest {
+
+    private final LocalRailAdapter adapter = new LocalRailAdapter();
+
+    private static PaymentRailPort.RailSubmissionCommand command(UUID paymentId, String country) {
+        return new PaymentRailPort.RailSubmissionCommand(
+                paymentId, "CLIENT-REF", "AUD", "AUD", 10_000L, "TOKEN-1", "BANKAU2S",
+                country, "Beneficiary", "10001", "Local payout", null);
+    }
+
+    @Test
+    @DisplayName("Submissions use the country-specific network prefix")
+    void submitUsesCountryPrefix() {
+        PaymentRailPort.RailSubmissionResult australia = adapter.submit(command(UUID.randomUUID(), "AU"));
+        assertEquals(PaymentRailPort.RailSubmissionStatus.ACCEPTED, australia.status());
+        assertTrue(australia.railReference().startsWith("NPP-"));
+        assertTrue(adapter.submit(command(UUID.randomUUID(), "GB"))
+                .railReference().startsWith("FPS-"));
+    }
+
+    @Test
+    @DisplayName("Same-currency corridors in supported countries are accepted")
+    void supportsSupportedCorridors() {
+        assertTrue(adapter.supports("AUD", "AUD", "AU"));
+        assertTrue(adapter.supports("GBP", "GBP", "GB"));
+        assertTrue(adapter.supports("EUR", "EUR", "DE"));
+    }
+
+    // -- additional local rail tests are appended here --
+}

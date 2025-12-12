@@ -44,6 +44,21 @@ class LocalRailAdapterTest {
         assertFalse(adapter.supports("AUD", "AUD", null));
     }
 
+    @Test
+    @DisplayName("Local rails report in-progress confirmations")
+    void queryStatusReportsInProgress() {
+        PaymentRailPort.RailStatusResult status = adapter.queryStatus("NPP-ABCDEF12");
+        assertEquals(PaymentRailPort.RailPaymentStatus.IN_PROGRESS, status.status());
+    }
+
+    @Test
+    @DisplayName("Instant local rails do not support recall")
+    void recallIsNotSupported() {
+        assertEquals("LOCAL_RAIL", adapter.railId());
+        assertFalse(adapter.recall("NPP-ABCDEF12", "duplicate"));
+    }
+
     // -- additional local rail tests are appended here --
+
 
 }

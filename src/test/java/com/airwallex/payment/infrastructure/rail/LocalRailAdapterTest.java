@@ -58,7 +58,16 @@ class LocalRailAdapterTest {
         assertFalse(adapter.recall("NPP-ABCDEF12", "duplicate"));
     }
 
-    // -- additional local rail tests are appended here --
+    @Test
+    @DisplayName("The circuit-breaker fallback reports a technical error")
+    void fallbackReportsError() {
+        PaymentRailPort.RailSubmissionResult fallback = adapter.submitFallback(
+                command(UUID.randomUUID(), "AU"), new RuntimeException("timeout"));
+        assertEquals(PaymentRailPort.RailSubmissionStatus.ERROR, fallback.status());
+        assertNull(fallback.railReference());
+        assertTrue(fallback.statusDetail().contains("circuit open"));
+    }
+
 
 
 }

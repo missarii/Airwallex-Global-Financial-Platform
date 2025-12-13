@@ -51,6 +51,15 @@ class SwiftRailAdapterTest {
         assertTrue(status.statusDetail().contains("in transit"));
     }
 
-    // -- additional swift rail tests are appended here --
+    @Test
+    @DisplayName("The SWIFT circuit-breaker fallback reports an error")
+    void fallbackReportsError() {
+        PaymentRailPort.RailSubmissionResult fallback = adapter.submitFallback(
+                command(), new RuntimeException("swift gateway timeout"));
+        assertEquals(PaymentRailPort.RailSubmissionStatus.ERROR, fallback.status());
+        assertNull(fallback.railReference());
+        assertTrue(fallback.statusDetail().contains("unavailable"));
+    }
+
 
 }

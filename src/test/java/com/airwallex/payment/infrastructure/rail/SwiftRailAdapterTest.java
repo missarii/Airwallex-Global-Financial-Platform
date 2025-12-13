@@ -36,5 +36,21 @@ class SwiftRailAdapterTest {
         assertFalse(adapter.supports("AUD", "PHP", null));
     }
 
+    @Test
+    @DisplayName("SWIFT supports gpi recall requests")
+    void recallIsSupported() {
+        assertEquals("SWIFT", adapter.railId());
+        assertTrue(adapter.recall("uetr-value", "duplicate payment"));
+    }
+
+    @Test
+    @DisplayName("SWIFT payments report an in-transit status")
+    void queryStatusReportsInTransit() {
+        PaymentRailPort.RailStatusResult status = adapter.queryStatus("uetr-value");
+        assertEquals(PaymentRailPort.RailPaymentStatus.IN_PROGRESS, status.status());
+        assertTrue(status.statusDetail().contains("in transit"));
+    }
+
     // -- additional swift rail tests are appended here --
+
 }

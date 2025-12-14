@@ -52,5 +52,28 @@ class OutboxDomainEventPublisherTest {
         assertTrue(saved.getPayload().contains("CLIENT-REF"));
     }
 
+    @Test
+    @DisplayName("Settlement events are routed to the settled topic")
+    void routesSettlementEventsToSettledTopic() {
+        publisher.publish(new PaymentDomainEvent.PaymentSettled(
+                UUID.randomUUID(), "CUST-1", "CLIENT-REF", "AUD", 10_000L, "AUD", 10_000L,
+                "RAIL-REF", Instant.now(), Instant.now()));
+        ArgumentCaptor<OutboxEventEntity> captor = ArgumentCaptor.forClass(OutboxEventEntity.class);
+        verify(outboxRepository).save(captor.capture());
+        assertEquals("airwallex.payments.settled", captor.getValue().getKafkaTopic());
+        assertEquals("PAYMENT_SETTLED", captor.getValue().getEventType());
+    }
+
+    @Test
+    @DisplayName("Failed events are routed to the failure topic")
+    void routesFailedEventsToFailureTopic() {
+        publisher.publish(new PaymentDomainEvent.PaymentFailed(
+                UUID.randomUUID(), "CUST-1", "rail rejected", "EXECUTING", Instant.now()));
+        ArgumentCaptor<OutboxEventEntity> captor = ArgumentCaptor.forClass(OutboxEventEntity.class);
+        verify(outboxRepository).save(captor.capture());
+        assertEquals("airwallex.payments.failed", captor.getValue().getKafkaTopic());
+    }
+
     // -- additional publisher tests are appended here --
+
 }

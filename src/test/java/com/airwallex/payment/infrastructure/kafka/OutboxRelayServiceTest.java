@@ -111,6 +111,41 @@ class OutboxRelayServiceTest {
                 .counter("outbox.dlq.events", "event_type", "PAYMENT_SETTLED").count());
     }
 
-    // -- additional relay tests are appended here --
+    @Test
+    @DisplayName("Unprocessed events are published and marked processed")
+    void publishesAndMarksProcessed() {
+        OutboxEventEntity pending =
+                event("PAYMENT_INITIATED", "airwallex.payments.lifecycle", 0);
+        when(outboxRepository.findUnprocessedEvents(50)).thenReturn(List.of(pending));
+
+        relayService.relay();
+
+        assertEquals(1, kafkaTemplate.sent.size());
+        assertArrayEquals(new String[]{"airwallex.payments.lifecycle",
+                pending.getAggregateId().toString(), "{}"}, kafkaTemplate.sent.get(0));
+        verify(outboxRepository).markAsProcessed(eq(pending.getId()), any());
+        assertEquals(1.0, meterRegistry.counter("outbox.events.published",
+                "event_type", "PAYMENT_INITIATED",
+                "topic", "airwallex.payments.lifecycle").count());
+    }
+
+    @Test
+    @DisplayName("A failed delivery increments the attempt count instead of dropping the event")
+    void recordsFailedDeliveryAttempt() {
+        kafkaTemplate = new StubKafkaTemplate(true);
+        relayService = new OutboxRelayService(outboxRepository, kafkaTemplate, meterRegistry);
+        ReflectionTestUtils.setField(relayService, "batchSize", 50);
+        ReflectionTestUtils.setField(relayService, "maxAttempts", 5);
+        OutboxEventEntity pending = event("PAYMENT_SETTLED", "airwallex.payments.settled", 0);
+        when(outboxRepository.findUnprocessedEvents(50)).thenReturn(List.of(pending));
+
+        relayService.relay();
+
+        verify(outboxRepository).recordFailedAttempt(eq(pending.getId()), anyString());
+        verify(outboxRepository, never()).markAsProcessed(any(), any());
+        assertEquals(1.0, meterRegistry
+                .counter("outbox.events.failed", "event_type", "PAYMENT_SETTLED").count());
+    }
+
 
 }

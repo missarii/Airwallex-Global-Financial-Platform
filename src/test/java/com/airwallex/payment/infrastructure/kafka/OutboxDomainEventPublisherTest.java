@@ -74,6 +74,15 @@ class OutboxDomainEventPublisherTest {
         assertEquals("airwallex.payments.failed", captor.getValue().getKafkaTopic());
     }
 
-    // -- additional publisher tests are appended here --
+    @Test
+    @DisplayName("A repository failure is surfaced as an outbox write failure")
+    void wrapsRepositoryFailures() {
+        when(outboxRepository.save(any(OutboxEventEntity.class)))
+                .thenThrow(new RuntimeException("database unavailable"));
+        RuntimeException failure = assertThrows(RuntimeException.class,
+                () -> publisher.publish(initiated(UUID.randomUUID())));
+        assertEquals("Outbox write failed", failure.getMessage());
+    }
+
 
 }

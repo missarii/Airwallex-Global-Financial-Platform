@@ -96,5 +96,21 @@ class OutboxRelayServiceTest {
         assertEquals(0.0, meterRegistry.counter("outbox.events.published").count());
     }
 
+    @Test
+    @DisplayName("Poisoned events are skipped once the attempt threshold is reached")
+    void skipsPoisonedEvents() {
+        when(outboxRepository.findUnprocessedEvents(50))
+                .thenReturn(List.of(event("PAYMENT_SETTLED", "airwallex.payments.settled", 5)));
+
+        relayService.relay();
+
+        assertTrue(kafkaTemplate.sent.isEmpty());
+        verify(outboxRepository, never()).markAsProcessed(any(), any());
+        verify(outboxRepository, never()).recordFailedAttempt(any(), anyString());
+        assertEquals(1.0, meterRegistry
+                .counter("outbox.dlq.events", "event_type", "PAYMENT_SETTLED").count());
+    }
+
     // -- additional relay tests are appended here --
+
 }

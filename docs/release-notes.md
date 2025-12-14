@@ -36,3 +36,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Reversals are supported only from the settled state
 - Cancellations are allowed before execution reaches the rail
 - Bulk and card payout payment types are modelled in the domain
+- Payment references are human readable and collision resistant

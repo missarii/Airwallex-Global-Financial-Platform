@@ -96,6 +96,30 @@ class PaymentControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
-    // -- additional controller tests are appended here --
+    @Test
+    @DisplayName("GET /api/v2/payments/{id} returns the payment")
+    void getPaymentByIdReturnsOrder() throws Exception {
+        UUID paymentId = UUID.randomUUID();
+        when(paymentQueryUseCase.getById(eq(paymentId), anyString())).thenReturn(initiatedOrder());
+
+        mockMvc.perform(get("/api/v2/payments/{paymentId}", paymentId)
+                        .header("X-Customer-Id", "CUST-1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paymentId").exists())
+                .andExpect(jsonPath("$.status").value("INITIATED"));
+    }
+
+    @Test
+    @DisplayName("GET by idempotency key returns the payment")
+    void getPaymentByIdempotencyKeyReturnsOrder() throws Exception {
+        when(paymentQueryUseCase.getByIdempotencyKey(eq("IDEM-1"), anyString()))
+                .thenReturn(initiatedOrder());
+
+        mockMvc.perform(get("/api/v2/payments/by-idempotency/{key}", "IDEM-1")
+                        .header("X-Customer-Id", "CUST-1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.idempotencyKey").value("IDEM-1"));
+    }
+
 
 }

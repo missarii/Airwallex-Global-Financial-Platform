@@ -83,5 +83,19 @@ class PaymentControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    @Test
+    @DisplayName("A blank client reference is rejected")
+    void rejectsInvalidPayload() throws Exception {
+        String body = "{\"clientReference\":\"   \",\"paymentType\":\"INTERNAL_WALLET\","
+                + "\"sourceWalletId\":\"W-100\",\"amount\":10.00,\"currency\":\"AUD\"}";
+
+        mockMvc.perform(post("/api/v2/payments")
+                        .header("X-Idempotency-Key", "IDEM-2")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isBadRequest());
+    }
+
     // -- additional controller tests are appended here --
+
 }

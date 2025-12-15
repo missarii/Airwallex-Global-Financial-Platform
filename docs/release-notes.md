@@ -38,3 +38,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Bulk and card payout payment types are modelled in the domain
 - Payment references are human readable and collision resistant
 - Currency pairs validate both legs against ISO 4217
+- Currency pairs support BASE/QUOTE parsing for FX APIs

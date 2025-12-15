@@ -37,3 +37,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Cancellations are allowed before execution reaches the rail
 - Bulk and card payout payment types are modelled in the domain
 - Payment references are human readable and collision resistant
+- Currency pairs validate both legs against ISO 4217

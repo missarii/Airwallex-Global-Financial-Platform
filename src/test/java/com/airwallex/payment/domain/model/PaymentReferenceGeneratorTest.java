@@ -31,5 +31,20 @@ class PaymentReferenceGeneratorTest {
         assertEquals(500, references.size());
     }
 
+    @Test
+    @DisplayName("A custom prefix is normalised to upper case")
+    void supportsCustomPrefix() {
+        String reference = PaymentReferenceGenerator.next("ons");
+        assertTrue(reference.startsWith("ONS-"));
+    }
+
+    @Test
+    @DisplayName("Blank prefixes are rejected")
+    void rejectsBlankPrefix() {
+        assertThrows(IllegalArgumentException.class,
+                () -> PaymentReferenceGenerator.next("   "));
+    }
+
     // -- additional reference tests are appended here --
+
 }

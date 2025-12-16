@@ -45,6 +45,16 @@ class PaymentReferenceGeneratorTest {
                 () -> PaymentReferenceGenerator.next("   "));
     }
 
-    // -- additional reference tests are appended here --
+    @Test
+    @DisplayName("Only well-formed references validate")
+    void validatesReferenceFormat() {
+        assertTrue(PaymentReferenceGenerator.isValid(PaymentReferenceGenerator.next()));
+        assertFalse(PaymentReferenceGenerator.isValid(null));
+        assertFalse(PaymentReferenceGenerator.isValid("AWX-2025-ABCDEF"));
+        assertFalse(PaymentReferenceGenerator.isValid("AWX-20251201-ABC"));
+        assertFalse(PaymentReferenceGenerator.isValid("AWX-2025AB01-ABCDEF"));
+        assertFalse(PaymentReferenceGenerator.isValid("NOT_A_REFERENCE"));
+    }
+
 
 }

@@ -23,5 +23,23 @@ class CurrencyPairTest {
         assertTrue(new CurrencyPair("eur", "EUR").isSameCurrency());
     }
 
+    @Test
+    @DisplayName("Inversion swaps the legs")
+    void inversionSwapsLegs() {
+        CurrencyPair pair = new CurrencyPair("AUD", "USD");
+        assertEquals(new CurrencyPair("USD", "AUD"), pair.inverse());
+        assertEquals("USD", pair.inverse().base());
+        assertEquals("AUD", pair.inverse().quote());
+    }
+
+    @Test
+    @DisplayName("Compact BASE/QUOTE notation is parsed")
+    void parsesCompactNotation() {
+        CurrencyPair pair = CurrencyPair.parse("gbp/usd");
+        assertEquals("GBP", pair.base());
+        assertEquals("USD", pair.quote());
+    }
+
     // -- additional pair tests are appended here --
+
 }

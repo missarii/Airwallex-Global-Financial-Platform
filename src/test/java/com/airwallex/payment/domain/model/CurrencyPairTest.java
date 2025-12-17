@@ -40,6 +40,14 @@ class CurrencyPairTest {
         assertEquals("USD", pair.quote());
     }
 
-    // -- additional pair tests are appended here --
+    @Test
+    @DisplayName("Invalid legs and notation are rejected")
+    void rejectsInvalidInput() {
+        assertThrows(NullPointerException.class, () -> new CurrencyPair(null, "USD"));
+        assertThrows(IllegalArgumentException.class, () -> new CurrencyPair("US", "USD"));
+        assertThrows(IllegalArgumentException.class, () -> new CurrencyPair("XYZ", "USD"));
+        assertThrows(IllegalArgumentException.class, () -> CurrencyPair.parse("USD"));
+    }
+
 
 }

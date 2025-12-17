@@ -40,3 +40,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Currency pairs validate both legs against ISO 4217
 - Currency pairs support BASE/QUOTE parsing for FX APIs
 - Correlation ids are generated when the caller does not supply one
+- Oversized correlation ids are truncated before being logged

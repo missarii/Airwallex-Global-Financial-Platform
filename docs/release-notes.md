@@ -42,3 +42,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Correlation ids are generated when the caller does not supply one
 - Oversized correlation ids are truncated before being logged
 - Correlation ids are propagated onto saga worker threads
+- Saga worker pool sizing is configurable per environment

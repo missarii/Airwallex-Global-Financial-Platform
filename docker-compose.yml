@@ -5,6 +5,11 @@ services:
       POSTGRES_DB: airwallex_payments
       POSTGRES_USER: airwallex
       POSTGRES_PASSWORD: airwallex
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airwallex -d airwallex_payments"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     ports:
       - "5432:5432"
     volumes:
@@ -28,6 +33,21 @@ services:
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
       - "6379:6379"
+
+  payment-service:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_URL: jdbc:postgresql://postgres:5432/airwallex_payments
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      REDIS_HOST: redis
+    ports:
+      - "8080:8080"
 
 volumes:
   postgres-data:

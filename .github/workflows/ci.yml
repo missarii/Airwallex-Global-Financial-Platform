@@ -19,3 +19,9 @@ jobs:
           cache: maven
       - name: Verify
         run: mvn -B -P ci verify
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/

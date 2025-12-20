@@ -44,3 +44,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Correlation ids are propagated onto saga worker threads
 - Saga worker pool sizing is configurable per environment
 - Actuator health exposes the registered rails
+- Actuator health exposes the outbox backlog

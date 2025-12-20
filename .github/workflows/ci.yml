@@ -25,3 +25,13 @@ jobs:
         with:
           name: surefire-reports
           path: target/surefire-reports/
+
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ${{ env.IMAGE_NAME }}:${{ github.sha }} .
+    env:
+      IMAGE_NAME: airwallex/payment-service

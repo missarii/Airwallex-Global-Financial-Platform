@@ -45,3 +45,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Saga worker pool sizing is configurable per environment
 - Actuator health exposes the registered rails
 - Actuator health exposes the outbox backlog
+- Prometheus metrics cover payment, saga and outbox activity

@@ -46,3 +46,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Actuator health exposes the registered rails
 - Actuator health exposes the outbox backlog
 - Prometheus metrics cover payment, saga and outbox activity
+- Distributed tracing samples a configurable fraction of requests

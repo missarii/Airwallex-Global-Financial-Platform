@@ -35,3 +35,17 @@ Operational guide for the BIAN payment microservice.
    ```
 
 5. Backfill by re-inserting the payload into `outbox_events`.
+
+## Payments stuck in SENT or SETTLING
+1. List candidates older than 30 minutes:
+
+   ```sql
+   SELECT id, selected_rail, rail_reference, updated_at FROM payment_orders
+   WHERE status IN ('SENT','SETTLING') AND updated_at < now() - interval '30 minutes';
+   ```
+
+2. Query the rail directly using `rail_reference` (NPP end-to-end id, UETR).
+3. If the rail confirms settlement, publish a confirmation event to
+   `airwallex.rails.settlement-confirmations` with the payment id.
+4. If the rail never received the instruction, recall where supported and fail
+   the payment with a compensating reason.

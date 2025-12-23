@@ -16,3 +16,22 @@ Operational guide for the BIAN payment microservice.
 - Readiness: `/actuator/health/readiness`
 - Outbox backlog: `/actuator/health/outboxBacklog`
 - Rail availability: `/actuator/health/paymentRails`
+
+## Outbox backlog or DLQ growth
+1. Inspect the backlog:
+
+   ```sql
+   SELECT event_type, count(*) FROM outbox_events
+   WHERE processed = false GROUP BY event_type ORDER BY 2 DESC;
+   ```
+
+2. Check relay logs for `Outbox event exceeded max attempts`.
+3. If Kafka is unreachable, verify broker health and consumer lag.
+4. Replay quarantined rows from `outbox_dead_letters` after the incident:
+
+   ```sql
+   UPDATE outbox_dead_letters SET replayed_at = now()
+   WHERE event_type = 'PAYMENT_SETTLED' AND replayed_at IS NULL;
+   ```
+
+5. Backfill by re-inserting the payload into `outbox_events`.

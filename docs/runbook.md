@@ -49,3 +49,14 @@ Operational guide for the BIAN payment microservice.
    `airwallex.rails.settlement-confirmations` with the payment id.
 4. If the rail never received the instruction, recall where supported and fail
    the payment with a compensating reason.
+
+## Rollback procedure
+1. Roll back the deployment to the previous image tag.
+2. Flyway migrations are forward-only — never edit an applied script.
+3. If a migration is defective, ship a new `V{n+1}__fix_*.sql`.
+4. Outbox and audit tables are append-only; never delete rows to clean up.
+
+## Escalation
+- Primary: Platform Engineering on-call
+- Secondary: Payments Domain Lead
+- Compliance holds: Legal & Compliance escalation path

@@ -39,3 +39,25 @@ response that was lost in transit.
 `INITIATED` → `VALIDATING` → `VALIDATED` → `AUTHORISING` → `AUTHORISED` →
 `EXECUTING` → `SENT` → `SETTLING` → `SETTLED`, with `FAILED`, `CANCELLED`,
 `REVERSED` and `EXPIRED` as terminal outcomes.
+
+## Errors
+All failures use RFC 7807 `application/problem+json`:
+
+| Status | Trigger |
+| :--- | :--- |
+| 400 | request validation failed |
+| 403 | sanctions screening blocked the payment |
+| 404 | payment not found for the customer |
+| 409 | idempotency conflict or illegal state transition |
+| 422 | insufficient funds or limit exceeded |
+| 500 | unexpected error (never leaks internals) |
+
+```json
+{
+  "type": "about:blank",
+  "title": "Insufficient funds",
+  "status": 422,
+  "detail": "Insufficient funds in wallet W-100: requested USD 500.00 but only USD 120.00 available",
+  "walletId": "W-100"
+}
+```

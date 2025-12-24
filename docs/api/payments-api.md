@@ -61,3 +61,9 @@ All failures use RFC 7807 `application/problem+json`:
   "walletId": "W-100"
 }
 ```
+
+## Rate limits and retries
+- 100 requests/second per customer, burst 200.
+- Retry on `429`, `500`, `502`, `503` and `504` with exponential backoff and
+  the same `X-Idempotency-Key`.
+- Never generate a new idempotency key for the same logical payment.

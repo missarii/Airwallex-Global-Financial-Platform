@@ -27,3 +27,15 @@ saga continues asynchronously.
   "description": "Supplier settlement"
 }
 ```
+
+## GET /api/v2/payments/{paymentId}
+Returns the current status, amounts, selected rail and rail reference.
+
+## GET /api/v2/payments/by-idempotency/{idempotencyKey}
+Returns the original payment for a client retry — useful for recovering a
+response that was lost in transit.
+
+## Status values
+`INITIATED` → `VALIDATING` → `VALIDATED` → `AUTHORISING` → `AUTHORISED` →
+`EXECUTING` → `SENT` → `SETTLING` → `SETTLED`, with `FAILED`, `CANCELLED`,
+`REVERSED` and `EXPIRED` as terminal outcomes.

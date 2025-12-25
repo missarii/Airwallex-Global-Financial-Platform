@@ -49,3 +49,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Distributed tracing samples a configurable fraction of requests
 - Structured logs include the correlation id on every line
 - Rolling file logs retain fourteen days of history
+- Production profile enables response compression and HTTP/2

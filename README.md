@@ -172,3 +172,17 @@ The API is then available at `http://localhost:8080` with Swagger UI at
 | postgres | 5432 | payment orders, ledger, outbox |
 | kafka | 9092 | domain event streaming |
 | redis | 6379 | idempotency and rate limiting |
+
+---
+
+## 8. Configuration Reference
+
+Every property has a sensible default; the important ones are:
+
+| Property | Default | Purpose |
+| :--- | :--- | :--- |
+| `airwallex.outbox.batch-size` | 50 | outbox rows per relay cycle |
+| `airwallex.outbox.max-attempts` | 5 | DLQ threshold |
+| `airwallex.fees.platform-percent` | 0.005 | platform fee fraction |
+| `airwallex.saga.core-pool-size` | 8 | saga worker threads |
+| `resilience4j.circuitbreaker.instances.*` | see `application.yml` | rail and compliance breakers |

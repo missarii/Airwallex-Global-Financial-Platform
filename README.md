@@ -186,3 +186,13 @@ Every property has a sensible default; the important ones are:
 | `airwallex.fees.platform-percent` | 0.005 | platform fee fraction |
 | `airwallex.saga.core-pool-size` | 8 | saga worker threads |
 | `resilience4j.circuitbreaker.instances.*` | see `application.yml` | rail and compliance breakers |
+
+---
+
+## 9. Observability
+
+- Metrics: `/actuator/prometheus` (`payments.initiated`, `saga.*`, `outbox.*`).
+- Health: liveness, readiness, `paymentRails` and `outboxBacklog` contributors.
+- Tracing: OpenTelemetry OTLP exporter, sampling via `TRACING_SAMPLE_RATE`.
+- Logs: every request carries `X-Correlation-Id`, propagated onto saga worker
+  threads and into all outbound calls.

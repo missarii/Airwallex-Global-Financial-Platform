@@ -152,3 +152,23 @@ src/main/java/com/airwallex/payment/
 └── presentation/          # Rest APIs & Controllers
     └── rest/              # PaymentController & DTOs
 ```
+
+---
+
+## 7. Docker & Local Stack
+
+Spin up PostgreSQL, Kafka (KRaft), Redis and the service itself:
+
+```bash
+docker compose up --build
+```
+
+The API is then available at `http://localhost:8080` with Swagger UI at
+`http://localhost:8080/swagger-ui.html`.
+
+| Service | Port | Purpose |
+| :--- | :--- | :--- |
+| payment-service | 8080 | REST API + saga orchestration |
+| postgres | 5432 | payment orders, ledger, outbox |
+| kafka | 9092 | domain event streaming |
+| redis | 6379 | idempotency and rate limiting |

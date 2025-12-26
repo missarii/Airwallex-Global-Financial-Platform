@@ -80,3 +80,24 @@ All external rail adapters and remote HTTP integrations are wrapped with **Resil
 
 - **Optimistic Concurrency**: The `PaymentOrder` aggregate utilizes an `@Version` integer field mapped to PostgreSQL JPA entities. Any concurrent modification triggers an `OptimisticLockingFailureException`.
 - **Database Idempotency Locking**: Idempotency lookups invoke `findByIdempotencyKeyForUpdate` using `SELECT ... FOR UPDATE` locks to prevent race conditions during duplicate API submissions.
+
+---
+
+## 5. Deployment Topology
+
+```
+        ┌──────────────┐      ┌─────────────────────┐
+Client ─►│  API Gateway │─────►│ payment-service x N │
+        └──────────────┘      └───────┬─────────────┘
+                                      │
+              ┌───────────────────────┼───────────────────────┐
+              │                       │                       │
+        ┌─────▼─────┐         ┌───────▼──────┐        ┌───────▼──────┐
+        │ PostgreSQL│         │    Kafka     │        │    Redis     │
+        │ primary+  │         │  3 brokers   │        │ cache / rate │
+        │ read rep. │         └──────────────┘        └──────────────┘
+        └───────────┘
+```
+
+Instances are stateless apart from the saga executor queue; the outbox relay is
+safe to run on every instance thanks to `FOR UPDATE SKIP LOCKED`.

@@ -101,3 +101,17 @@ Client ─►│  API Gateway │─────►│ payment-service x N │
 
 Instances are stateless apart from the saga executor queue; the outbox relay is
 safe to run on every instance thanks to `FOR UPDATE SKIP LOCKED`.
+
+---
+
+## 6. Failure Modes & Compensation Matrix
+
+| Failing step | Compensation | Payment outcome |
+| :--- | :--- | :--- |
+| Validate (sanctions / AML) | mark FAILED, publish `PAYMENT_FAILED` | `FAILED` |
+| Authorise (reserve funds) | release reservation, cancel FX quote | `FAILED` |
+| Execute (rail submission) | release reservation, recall if supported | `FAILED` |
+| Settle (ledger finalisation) | no compensation — alert and reconcile | `FAILED` + manual review |
+
+Settlement failures are the only irreversible case, which is why the settle step
+is heavily idempotent and monitored.

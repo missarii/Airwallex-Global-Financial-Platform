@@ -196,3 +196,12 @@ Every property has a sensible default; the important ones are:
 - Tracing: OpenTelemetry OTLP exporter, sampling via `TRACING_SAMPLE_RATE`.
 - Logs: every request carries `X-Correlation-Id`, propagated onto saga worker
   threads and into all outbound calls.
+
+---
+
+## 10. Contributing
+
+See `CONTRIBUTING.md` for branch, commit and test conventions, `SECURITY.md`
+for vulnerability reporting, and `docs/runbook.md` for operations.
+
+Maintainer: J Missari — Technical Project Lead, Onsolve.

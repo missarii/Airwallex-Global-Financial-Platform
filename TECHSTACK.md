@@ -48,3 +48,16 @@
 - **Apache Maven 3.9+**: Build automation & dependency manager.
 - **JUnit 5 & AssertJ**: Unit & state machine verification.
 - **Testcontainers**: Containerized integration testing with real PostgreSQL & Kafka instances.
+
+---
+
+## 6. Testing Strategy
+
+| Level | Scope | Tooling |
+| :--- | :--- | :--- |
+| Domain unit tests | aggregates, value objects, state machine | JUnit 5 |
+| Application tests | routing, fees, saga orchestration | JUnit 5 + Mockito |
+| API tests | controller contract and validation | MockMvc standalone |
+| Integration tests (tagged `integration`) | DB, Kafka, Testcontainers | Failsafe (`*IT.java`) |
+
+`mvn -P ci verify` runs the unit tests plus the tagged integration suite.

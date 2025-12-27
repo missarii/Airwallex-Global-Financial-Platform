@@ -51,3 +51,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Rolling file logs retain fourteen days of history
 - Production profile enables response compression and HTTP/2
 - Production profile trusts forwarded headers from the load balancer
+- Development profile enables verbose SQL logging

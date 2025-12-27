@@ -61,3 +61,11 @@
 | Integration tests (tagged `integration`) | DB, Kafka, Testcontainers | Failsafe (`*IT.java`) |
 
 `mvn -P ci verify` runs the unit tests plus the tagged integration suite.
+
+---
+
+## 7. Build & Release
+
+- Java 21, Maven 3.9+, reproducible builds via `project.build.outputTimestamp`.
+- Layered jar extraction keeps container layers cacheable.
+- The `prod` profile turns on strict compiler warnings for release builds.

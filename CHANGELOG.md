@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to the Airwallex BIAN Payment Microservice.
+The format follows [Keep a Changelog](https://keepachangelog.com/) and the
+project adheres to [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Initial payment instruction API (`POST /api/v2/payments`).
+- Payment order aggregate with a full lifecycle state machine.
+- Saga orchestrator with compensation steps.
+- Transactional outbox with Kafka relay.

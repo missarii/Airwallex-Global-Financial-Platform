@@ -52,3 +52,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Production profile enables response compression and HTTP/2
 - Production profile trusts forwarded headers from the load balancer
 - Development profile enables verbose SQL logging
+- Test profile runs against in-memory H2 with Kafka listeners disabled

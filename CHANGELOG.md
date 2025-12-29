@@ -14,3 +14,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Flyway migrations for payment orders, reservations, ledger, outbox and DLQ.
 - Rail routing engine with internal, local and SWIFT adapters.
 - Double-entry ledger entries for every financial movement.
+
+### Changed
+- Money arithmetic normalises to ISO 4217 fraction digits with half-even rounding.
+- Kafka producer uses idempotent writes with `acks=all`.
+- Outbox relay uses `FOR UPDATE SKIP LOCKED` so multiple instances can relay safely.

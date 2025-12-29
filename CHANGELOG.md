@@ -19,3 +19,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Money arithmetic normalises to ISO 4217 fraction digits with half-even rounding.
 - Kafka producer uses idempotent writes with `acks=all`.
 - Outbox relay uses `FOR UPDATE SKIP LOCKED` so multiple instances can relay safely.
+- Prometheus metrics for payment, saga and outbox activity.
+- Actuator health contributors for rails and outbox backlog.
+- Correlation id propagation from HTTP through the saga executor.
+- OpenAPI 3 contract published at `/swagger-ui.html`.

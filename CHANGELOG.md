@@ -23,3 +23,9 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Actuator health contributors for rails and outbox backlog.
 - Correlation id propagation from HTTP through the saga executor.
 - OpenAPI 3 contract published at `/swagger-ui.html`.
+
+## [2.0.0] - 2025-12-29
+
+First release of the BIAN-aligned real-time payment engine, covering payment
+instruction, execution, FX, wallet reservation, settlement and compliance
+service domains.

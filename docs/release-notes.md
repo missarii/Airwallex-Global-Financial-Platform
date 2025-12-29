@@ -53,3 +53,4 @@ Notable changes shipped with the Airwallex BIAN payment platform.
 - Production profile trusts forwarded headers from the load balancer
 - Development profile enables verbose SQL logging
 - Test profile runs against in-memory H2 with Kafka listeners disabled
+- Flyway migrations create the payment order schema

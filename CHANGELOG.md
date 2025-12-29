@@ -11,3 +11,6 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Payment order aggregate with a full lifecycle state machine.
 - Saga orchestrator with compensation steps.
 - Transactional outbox with Kafka relay.
+- Flyway migrations for payment orders, reservations, ledger, outbox and DLQ.
+- Rail routing engine with internal, local and SWIFT adapters.
+- Double-entry ledger entries for every financial movement.

@@ -38,7 +38,7 @@
         <mapstruct.version>1.5.5.Final</mapstruct.version>
         <flyway.version>10.13.0</flyway.version>
         <springdoc.version>2.5.0</springdoc.version>
-        <testcontainers.version>1.19.8</testcontainers.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
         <micrometer-tracing.version>1.3.0</micrometer-tracing.version>
         <opentelemetry.version>1.38.0</opentelemetry.version>
         <awaitility.version>4.2.1</awaitility.version>

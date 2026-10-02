@@ -35,7 +35,7 @@
 
         <!-- Library versions -->
         <resilience4j.version>2.2.0</resilience4j.version>
-        <mapstruct.version>1.5.5.Final</mapstruct.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
         <flyway.version>10.13.0</flyway.version>
         <springdoc.version>2.5.0</springdoc.version>
         <testcontainers.version>1.19.8</testcontainers.version>

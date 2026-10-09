@@ -34,7 +34,7 @@
         <airwallex.docker.image>airwallex/payment-service</airwallex.docker.image>
 
         <!-- Library versions -->
-        <resilience4j.version>2.2.0</resilience4j.version>
+        <resilience4j.version>2.4.0</resilience4j.version>
         <mapstruct.version>1.5.5.Final</mapstruct.version>
         <flyway.version>10.13.0</flyway.version>
         <springdoc.version>2.5.0</springdoc.version>
